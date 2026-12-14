@@ -1,0 +1,14 @@
+[project]
+name = "mase-backend"
+version = "1.0.0"
+description = "Multi-Agent AI Software Engineering System - backend"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = [
+    "sandbox: tests that start real sandbox processes",
+]
+filterwarnings = ["ignore::DeprecationWarning"]

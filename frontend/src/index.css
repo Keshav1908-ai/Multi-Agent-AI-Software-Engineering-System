@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+/*
+  Relay design tokens: ink on cool drafting paper, with one "pen" colour per
+  agent, the way reviewers mark up a printout. Colour is used to say which
+  agent did something, not to decorate.
+*/
+@theme {
+  --font-sans: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "Cascadia Code", monospace;
+
+  --color-paper: #eef1f5;
+  --color-sheet: #f8f9fb;
+  --color-ink: #15233b;
+  --color-ink-soft: #4a5a72;
+  --color-ink-faint: #7d8aa0;
+  --color-rule: #d5dbe3;
+  --color-rule-strong: #b9c2cf;
+
+  --color-planner: #2b55d6;
+  --color-planner-wash: #e3e9fb;
+  --color-developer: #0e8466;
+  --color-developer-wash: #dcf1ea;
+  --color-tester: #a86b0f;
+  --color-tester-wash: #f7ecd6;
+  --color-reviewer: #9b3a6e;
+  --color-reviewer-wash: #f4e1eb;
+
+  --color-pass: #0e8466;
+  --color-fail: #c2372e;
+  --color-fail-wash: #f8e2e0;
+  --color-warn: #a86b0f;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background: var(--color-planner-wash);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-planner);
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 6px;
+    padding: 0.55rem 1rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background-color 120ms, color 120ms, border-color 120ms;
+  }
+  .btn-primary {
+    background: var(--color-ink);
+    color: var(--color-sheet);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: #22355a;
+  }
+  .btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .btn-quiet {
+    border: 1px solid var(--color-rule-strong);
+    color: var(--color-ink);
+    background: var(--color-sheet);
+  }
+  .btn-quiet:hover {
+    border-color: var(--color-ink-soft);
+  }
+
+  .field {
+    width: 100%;
+    border: 1px solid var(--color-rule-strong);
+    border-radius: 6px;
+    background: var(--color-sheet);
+    padding: 0.6rem 0.75rem;
+    color: var(--color-ink);
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-planner);
+    box-shadow: 0 0 0 3px var(--color-planner-wash);
+  }
+
+  .sheet {
+    background: var(--color-sheet);
+    border: 1px solid var(--color-rule);
+    border-radius: 10px;
+  }
+
+  .code-text {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    line-height: 1.55;
+  }
+}
+
+/* A single live cue: the pen nib of a working agent pulses. */
+@keyframes nib {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 45%, transparent); }
+  50% { box-shadow: 0 0 0 6px color-mix(in srgb, currentColor 0%, transparent); }
+}
+.nib-live {
+  animation: nib 1.6s ease-in-out infinite;
+}
